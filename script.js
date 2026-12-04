@@ -135,7 +135,7 @@ function renderDeals() {
         <div class="deal-card-desc">${deal.desc}</div>
         <div class="deal-card-footer">
           <span class="deal-price">Rs. ${deal.price.toLocaleString()}</span>
-          <button class="deal-add-btn" onclick="addDealToCart('${deal.id}','${deal.name.replace(/'/g, "\\'")}',${deal.price},'${deal.img}')">
+          <button class="deal-add-btn" onclick="addDealToCart('${deal.id}','${deal.name.replace(/'/g, "\\'")}',${deal.price},'${deal.img}','${deal.dealNo.replace(/'/g, "\\'")}')">
             <i class="fas fa-plus"></i> Add Deal
           </button>
         </div>
@@ -272,12 +272,12 @@ function addToCart(id) {
   setTimeout(() => document.getElementById('cartBtn').classList.remove('bounce-anim'), 600);
 }
 
-function addDealToCart(id, name, price, img) {
+function addDealToCart(id, name, price, img, dealNo) {
   const existing = cart.find(c => c.id === id);
   if (existing) existing.qty++;
-  else cart.push({ id, name, price, img, qty: 1 });
+  else cart.push({ id, name, price, img, qty: 1, isDeal: true, dealNo: dealNo || '' });
   updateCart();
-  showToast(`${name} added to cart!`);
+  showToast(`${dealNo ? dealNo + ' - ' : ''}${name} added to cart!`);
 }
 
 function removeFromCart(id) {
@@ -360,7 +360,7 @@ function openCheckoutModal() {
   document.getElementById('checkoutTotal').textContent = `Rs. ${total.toLocaleString()}`;
   document.getElementById('checkoutSummary').innerHTML = cart.map(item => `
     <div class="checkout-summary-item">
-      <span>${item.name}${item.isPizza ? ` (${item.size} ${item.sizeInch})` : ''} × ${item.qty}</span>
+      <span>${item.isDeal && item.dealNo ? `<strong>${item.dealNo}</strong> — ` : ''}${item.name}${item.isPizza ? ` (${item.size} ${item.sizeInch})` : ''} × ${item.qty}</span>
       <span>Rs. ${(item.price * item.qty).toLocaleString()}</span>
     </div>
   `).join('');
@@ -408,7 +408,11 @@ function submitCheckout(e) {
   msg += `🛒 *Order Items:*\n`;
   cart.forEach(item => {
     const sizeInfo = item.isPizza ? ` [${item.size} ${item.sizeInch}]` : '';
-    msg += `  • ${item.name}${sizeInfo} × ${item.qty}  =  Rs. ${(item.price * item.qty).toLocaleString()}\n`;
+    if (item.isDeal && item.dealNo) {
+      msg += `  • *${item.dealNo}* — ${item.name}${sizeInfo} × ${item.qty}  =  Rs. ${(item.price * item.qty).toLocaleString()}\n`;
+    } else {
+      msg += `  • ${item.name}${sizeInfo} × ${item.qty}  =  Rs. ${(item.price * item.qty).toLocaleString()}\n`;
+    }
   });
   msg += `━━━━━━━━━━━━━━━━━━━━\n`;
   msg += `💰 *Total: Rs. ${total.toLocaleString()}*\n`;
