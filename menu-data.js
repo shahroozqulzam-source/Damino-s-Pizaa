@@ -300,6 +300,26 @@ const defaultMenuItems = [
     desc: "Chilled Cola tin can. Rs.120",
     img: "https://www.dsmonline.pk/media/catalog/product/cache/e626209f6586797a49e0d0a395e17e33/c/o/cola_next_250ml_can_1.png" },
 
+  // ===== BROAST =====
+  { id: "bq",  name: "Quarter Broast (2 Pcs)", category: "broast", price: 750,  badge: "2 Pcs",
+    desc: "1 Leg + 1 Thai + Dip Sauce + 1 Bun + Fries. Rs.750",
+    img: "https://as1.ftcdn.net/jpg/19/59/99/44/1000_F_1959994489_SDtRhqV5XbyAf2V3pjJp7mQMaluHkgdG.jpg" },
+  { id: "bh",  name: "Half Broast (4 Pcs)",    category: "broast", price: 1200, badge: "4 Pcs",
+    desc: "1 Leg + 1 Chest + 1 Thai + 1 Wing + 2 Dip Sauce + 2 Bun + Fries. Rs.1200",
+    img: "https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=400&q=80" },
+  { id: "bf",  name: "Full Broast (8 Pcs)",    category: "broast", price: 2399, badge: "8 Pcs",
+    desc: "2 Leg + 2 Chest + 2 Thai + 2 Wing + 3 Dip Sauce + 3 Bun + Fries. Rs.2399",
+    img: "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=400&q=80" },
+  { id: "bd1", name: "Broast Deal 1",           category: "broast", price: 1999, badge: "🔥 Deal",
+    desc: "4 Crispy Zinger Burgers + 2 Fries + 1 Ltr. Drink. Rs.1999",
+    img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" },
+  { id: "bd2", name: "Broast Deal 2",           category: "broast", price: 1500, badge: "🔥 Deal",
+    desc: "1 Leg + 1 Thai + 1 Small Pizza + 1 Ltr. Drink + 1 Bun. Rs.1500",
+    img: "https://images.unsplash.com/photo-1598514982901-5cf6f5b7d9e9?w=400&q=80" },
+  { id: "bd3", name: "Broast Deal 3",           category: "broast", price: 1600, badge: "🔥 Deal",
+    desc: "1 Leg + 1 Thai + 1 Small Pizza + 1 Zinger Burger. Rs.1600",
+    img: "https://images.unsplash.com/photo-1562967914-608f82629710?w=400&q=80" },
+
   // ===== SHAKES =====
   { id: 110, name: "Mint Margarita",   category: "shake", price: 350, badge: "Shake",
     desc: "Refreshing mint margarita shake. Rs.350",
@@ -345,11 +365,4 @@ const defaultDealsData = [
   { id: "dp3",  dealNo: "P Deal 3",     name: "Zingers + Paratha + Chicken + Drink",     price: 3530, desc: "4 Zinger Burger + 4 Paratha Roll + 4 Chicken Pieces + 1.5 Ltr. Drink",             img: "deal/promo_deal_3.jpg", tag: "🎉 Mega" },
   { id: "dp4",  dealNo: "P Deal 4",     name: "Pizza Feast + Zingers + Drink",           price: 4700, desc: "1 Large Pizza + 1 Medium Pizza + 1 Small Pizza + 4 Zinger Burger + 2×1.5 Ltr. Drink", img: "deal/promo_deal_4.jpg", tag: "🎉 Mega" },
 
-  // ===== BROAST DEALS =====
-  { id: "bq",  dealNo: "Quarter Broast", name: "Quarter Broast (2 Pcs)",                 price: 750,  desc: "1 Leg + 1 Thai + Dip Sauce + 1 Bun + Fries",                                        img: "deal/deal_9.jpeg",  tag: "🍗 Broast" },
-  { id: "bh",  dealNo: "Half Broast",    name: "Half Broast (4 Pcs)",                    price: 1200, desc: "1 Leg + 1 Chest + 1 Thai + 1 Wing + 2 Dip Sauce + 2 Bun + Fries",                 img: "deal/deal_10.jpg",  tag: "🍗 Broast" },
-  { id: "bf",  dealNo: "Full Broast",    name: "Full Broast (8 Pcs)",                    price: 2399, desc: "2 Leg + 2 Chest + 2 Thai + 2 Wing + 3 Dip Sauce + 3 Bun + Fries",                 img: "deal/deal_51.jpg",  tag: "🍗 Broast" },
-  { id: "bd1", dealNo: "Broast D 1",     name: "4 Crispy Zinger Burgers + Drink",        price: 1999, desc: "4 Crispy Zinger Burgers + 1 Ltr. Drink",                                            img: "deal/deal_114.jpg", tag: "🍗 Broast" },
-  { id: "bd2", dealNo: "Broast D 2",     name: "Broast + Small Pizza + Drink + Bun",     price: 1500, desc: "1 Leg + 1 Thai + 1 Small Pizza + 1 Ltr. Drink + 1 Bun",                            img: "deal/deal_12.png",  tag: "🍗 Broast" },
-  { id: "bd3", dealNo: "Broast D 3",     name: "Broast + Small Pizza + Zinger",          price: 1600, desc: "1 Leg + 1 Thai + 1 Small Pizza + 1 Zinger Burger",                                 img: "deal/deal_115.jpg", tag: "🍗 Broast" }
 ];
